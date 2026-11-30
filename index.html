@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A private, non-diagnostic self-reflection and clinician-preparation tool for concerns about compulsive sexual behaviour.">
+  <title>CSB-AGM | Self-assessment and clinical preparation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-wrap">
+      <div class="brand-mark" aria-hidden="true">C</div>
+      <div>
+        <div class="brand-name">CSB-AGM</div>
+        <div class="brand-subtitle">Sexual behaviour self-assessment</div>
+      </div>
+    </div>
+    <nav class="top-nav" aria-label="Main navigation">
+      <button class="nav-button active" data-view="assessmentView" type="button">Assessment</button>
+      <button class="nav-button" data-view="diaryView" type="button">Daily tracker</button>
+      <button class="nav-button" data-view="aboutView" type="button">About the model</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="intro-panel">
+      <div class="eyebrow">PRIVATE · EDUCATIONAL · NON-DIAGNOSTIC</div>
+      <h1>Understand the pattern.<br><span>Prepare for the right help.</span></h1>
+      <p>This tool explores control, triggers, pornography use, functional impact and emotional patterns. It produces a five-level <strong>current-concern guide</strong> and a report you can take to a healthcare professional.</p>
+      <div class="notice notice-warning">
+        <strong>Important:</strong> Masturbation frequency alone does not indicate a disorder. This prototype does not diagnose CSBD, predict future illness or replace a clinician's assessment.
+      </div>
+    </section>
+
+    <section class="privacy-strip" aria-label="Privacy controls">
+      <div>
+        <strong>Your answers stay on this device.</strong>
+        <p>The app has no account, analytics or server submission. Saving is optional and uses this browser's local storage. Do not enable it on a shared device.</p>
+      </div>
+      <label class="switch-label"><input id="saveLocally" type="checkbox"> <span>Save locally on this device</span></label>
+    </section>
+
+    <section id="assessmentView" class="view active-view">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">01 / SELF-REFLECTION</div>
+          <h2>Assessment questionnaire</h2>
+          <p>Answer with the pattern over the <strong>last six months</strong> in mind. There are no right or wrong answers.</p>
+        </div>
+        <div class="time-estimate">About 7–10 min</div>
+      </div>
+
+      <form id="assessmentForm" novalidate>
+        <section class="form-card">
+          <div class="card-heading"><span class="step-number">1</span><div><h3>Pattern and frequency</h3><p>Frequency is context, not a diagnostic score.</p></div></div>
+          <div class="form-grid two-col">
+            <label class="field">How long has this pattern been present?
+              <select name="duration" required>
+                <option value="">Choose one</option>
+                <option value="under6months">Less than 6 months</option>
+                <option value="6to12months">6–12 months</option>
+                <option value="over12months">More than 12 months</option>
+              </select>
+            </label>
+            <label class="field">On approximately how many days per week does masturbation occur?
+              <select name="daysPerWeek">
+                <option value="not stated">Prefer not to say</option>
+                <option value="0">0</option><option value="1">1</option><option value="2">2</option>
+                <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                <option value="6">6</option><option value="7">7</option>
+              </select>
+            </label>
+            <label class="field">When it happens, how many episodes usually occur in a day?
+              <select name="episodesPerDay">
+                <option value="not stated">Prefer not to say</option>
+                <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4+">4 or more</option>
+              </select>
+            </label>
+            <label class="field">How often is pornography involved?
+              <select name="pornographyUse" required>
+                <option value="">Choose one</option>
+                <option value="never">Never</option><option value="rarely">Rarely</option>
+                <option value="sometimes">Sometimes</option><option value="usually">Usually</option><option value="always">Almost always</option>
+              </select>
+            </label>
+            <fieldset class="field-group full-width">
+              <legend>Which behaviours are part of the concern? Select all that apply.</legend>
+              <div class="option-grid">
+                <label class="check-option"><input type="checkbox" name="behaviourTypes" value="Masturbation"><span>Masturbation</span></label>
+                <label class="check-option"><input type="checkbox" name="behaviourTypes" value="Pornography use"><span>Pornography use</span></label>
+                <label class="check-option"><input type="checkbox" name="behaviourTypes" value="Sexual chats or online interactions"><span>Sexual chats / online interactions</span></label>
+                <label class="check-option"><input type="checkbox" name="behaviourTypes" value="Partnered sexual activity"><span>Partnered sexual activity</span></label>
+                <label class="check-option"><input type="checkbox" name="behaviourTypes" value="Other sexual behaviour"><span>Other sexual behaviour</span></label>
+                <label class="check-option"><input type="checkbox" name="behaviourTypes" value="Prefer not to say"><span>Prefer not to say</span></label>
+              </div>
+            </fieldset>
+            <label class="field">Typical time spent per episode, including pornography
+              <select name="episodeDuration" required>
+                <option value="">Choose one</option>
+                <option value="under15">Less than 15 minutes</option>
+                <option value="min15_30">15–30 minutes</option>
+                <option value="min30_60">30–60 minutes</option>
+                <option value="over60">More than 60 minutes</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-card">
+          <div class="card-heading"><span class="step-number">2</span><div><h3>Control and consequences</h3><p>Rate each statement according to how often it applied during the last six months.</p></div></div>
+          <div class="rating-legend"><span>0 Never</span><span>1 Occasionally</span><span>2 Often</span><span>3 Very often</span></div>
+          <div id="ratingQuestions" class="rating-list"></div>
+        </section>
+
+        <section class="form-card">
+          <div class="card-heading"><span class="step-number">3</span><div><h3>Triggers and immediate experience</h3><p>Select all triggers that commonly apply.</p></div></div>
+          <fieldset class="field-group">
+            <legend>What tends to trigger the urge?</legend>
+            <div class="option-grid">
+              <label class="check-option"><input type="checkbox" name="triggers" value="Boredom or lack of stimulation"><span>Boredom / lack of stimulation</span></label>
+              <label class="check-option"><input type="checkbox" name="triggers" value="Sexual arousal or spontaneous thoughts"><span>Sexual arousal / spontaneous thoughts</span></label>
+              <label class="check-option"><input type="checkbox" name="triggers" value="Stress or academic pressure"><span>Stress / academic pressure</span></label>
+              <label class="check-option"><input type="checkbox" name="triggers" value="Loneliness or emotional discomfort"><span>Loneliness / emotional discomfort</span></label>
+              <label class="check-option"><input type="checkbox" name="triggers" value="Automatic bedtime or phone habit"><span>Automatic bedtime / phone habit</span></label>
+              <label class="check-option"><input type="checkbox" name="triggers" value="Other or unclear"><span>Other / unclear</span></label>
+            </div>
+          </fieldset>
+          <div class="form-grid two-col">
+            <label class="field">How do you usually feel immediately afterwards?
+              <select name="postBehaviourFeeling" required>
+                <option value="">Choose one</option>
+                <option value="reliefRegret">Relief followed by regret</option>
+                <option value="satisfied">Satisfied and relaxed</option>
+                <option value="exhausted">Mentally exhausted or unmotivated</option>
+                <option value="noChange">No particular change</option>
+              </select>
+            </label>
+            <label class="field">What is your current personal goal?
+              <select name="goal" required>
+                <option value="">Choose one</option>
+                <option value="controlGoal">Regain control without necessarily stopping masturbation</option>
+                <option value="pornFree">Stop pornography but maintain masturbation</option>
+                <option value="abstainBoth">Abstain from both pornography and masturbation</option>
+                <option value="unsureGoal">Not sure yet</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-card">
+          <div class="card-heading"><span class="step-number">4</span><div><h3>Study, daily activity and urges</h3><p>These are the follow-up questions from the behavioural interview.</p></div></div>
+          <div class="form-grid two-col">
+            <fieldset class="field-group">
+              <legend>When an urge occurs while studying, what usually happens?</legend>
+              <label class="radio-option"><input type="radio" name="studyResponse" value="leaveStudy" required><span>I leave studying to access pornography or sexual content.</span></label>
+              <label class="radio-option"><input type="radio" name="studyResponse" value="distracted"><span>I continue studying, but thoughts repeatedly distract me.</span></label>
+              <label class="radio-option"><input type="radio" name="studyResponse" value="anticipate"><span>I postpone studying because I anticipate doing it later.</span></label>
+              <label class="radio-option"><input type="radio" name="studyResponse" value="none"><span>None of these / no major study disruption.</span></label>
+            </fieldset>
+            <fieldset class="field-group">
+              <legend>When you are occupied with college, friends, exercise or work, do urges decrease?</legend>
+              <label class="radio-option"><input type="radio" name="busyEffect" value="yes" required><span>Yes, substantially</span></label>
+              <label class="radio-option"><input type="radio" name="busyEffect" value="sometimes"><span>Sometimes</span></label>
+              <label class="radio-option"><input type="radio" name="busyEffect" value="no"><span>No, they remain similar</span></label>
+              <label class="radio-option"><input type="radio" name="busyEffect" value="unsure"><span>Not sure</span></label>
+            </fieldset>
+            <fieldset class="field-group">
+              <legend>What feels most difficult when you decide not to masturbate?</legend>
+              <label class="radio-option"><input type="radio" name="abstinenceDifficulty" value="physicalArousal" required><span>Physical sexual arousal</span></label>
+              <label class="radio-option"><input type="radio" name="abstinenceDifficulty" value="repetitiveThoughts"><span>Repetitive sexual thoughts</span></label>
+              <label class="radio-option"><input type="radio" name="abstinenceDifficulty" value="restlessness"><span>Restlessness or irritability</span></label>
+              <label class="radio-option"><input type="radio" name="abstinenceDifficulty" value="sleepRelax"><span>Feeling that I need it to relax or sleep</span></label>
+            </fieldset>
+            <label class="field">How long does the restlessness or urge usually persist?
+              <select name="urgeDuration" required>
+                <option value="">Choose one</option>
+                <option value="less15">Less than 15 minutes</option>
+                <option value="min15_30urge">15–30 minutes</option>
+                <option value="min30_45">30–45 minutes</option>
+                <option value="min45_60">45–60 minutes</option>
+                <option value="over60urge">More than 60 minutes / repeatedly throughout the day</option>
+                <option value="variable">Highly variable</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-card">
+          <div class="card-heading"><span class="step-number">5</span><div><h3>Functional impact and distress</h3><p>Only count effects that genuinely affect your life, not simply disapproval of normal sexual behaviour.</p></div></div>
+          <fieldset class="field-group">
+            <legend>Which areas have been affected? Select all that apply.</legend>
+            <div class="option-grid">
+              <label class="check-option"><input type="checkbox" name="impactAreas" value="Study or work"><span>Study / work</span></label>
+              <label class="check-option"><input type="checkbox" name="impactAreas" value="Sleep"><span>Sleep</span></label>
+              <label class="check-option"><input type="checkbox" name="impactAreas" value="Relationships or social life"><span>Relationships / social life</span></label>
+              <label class="check-option"><input type="checkbox" name="impactAreas" value="Physical health or personal care"><span>Physical health / personal care</span></label>
+              <label class="check-option"><input type="checkbox" name="impactAreas" value="Finances"><span>Finances</span></label>
+              <label class="check-option"><input type="checkbox" name="impactAreas" value="Other responsibilities"><span>Other responsibilities</span></label>
+              <label class="check-option"><input type="checkbox" name="impactAreas" value="None"><span>None</span></label>
+            </div>
+          </fieldset>
+          <div class="form-grid two-col">
+            <label class="field">Overall impact on daily functioning
+              <select name="impactLevel" required>
+                <option value="none">None</option><option value="mild">Mild / occasional</option>
+                <option value="moderate">Moderate / recurring</option><option value="major">Major / substantial</option>
+              </select>
+            </label>
+            <label class="field">What is the main source of distress?
+              <select name="distressSource" required>
+                <option value="">Choose one</option>
+                <option value="consequences">Loss of control or consequences</option>
+                <option value="mixed">A mixture of consequences and moral concerns</option>
+                <option value="moralOnly">Mainly moral / religious guilt or disapproval</option>
+                <option value="notDistressed">I am not distressed</option>
+                <option value="notSure">Not sure</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-card">
+          <div class="card-heading"><span class="step-number">6</span><div><h3>Clinical context and safety</h3><p>These questions help identify situations that need a different or more prompt clinical assessment.</p></div></div>
+          <div class="form-grid two-col">
+            <fieldset class="field-group">
+              <legend>Have you had a period of unusually increased sexual drive together with much less need for sleep, unusually elevated or irritable mood, increased energy or risky behaviour?</legend>
+              <label class="radio-option"><input type="radio" name="moodSleepChange" value="no" required><span>No</span></label>
+              <label class="radio-option"><input type="radio" name="moodSleepChange" value="yes"><span>Yes</span></label>
+              <label class="radio-option"><input type="radio" name="moodSleepChange" value="unsure"><span>Not sure</span></label>
+            </fieldset>
+            <fieldset class="field-group">
+              <legend>Has there been a recent change in medication, supplement or substance use that may be relevant?</legend>
+              <label class="radio-option"><input type="radio" name="medicationChange" value="no" required><span>No</span></label>
+              <label class="radio-option"><input type="radio" name="medicationChange" value="yes"><span>Yes</span></label>
+              <label class="radio-option"><input type="radio" name="medicationChange" value="unsure"><span>Not sure</span></label>
+            </fieldset>
+            <fieldset class="field-group">
+              <legend>Any pain, bleeding, skin injury or other physical symptom related to sexual activity?</legend>
+              <label class="radio-option"><input type="radio" name="injuryConcern" value="no" required><span>No</span></label>
+              <label class="radio-option"><input type="radio" name="injuryConcern" value="yes"><span>Yes</span></label>
+              <label class="radio-option"><input type="radio" name="injuryConcern" value="unsure"><span>Not sure</span></label>
+            </fieldset>
+            <fieldset class="field-group">
+              <legend>Is there any concern involving consent, personal boundaries, risk to another person, or an immediate risk of harm to yourself or someone else?</legend>
+              <label class="radio-option"><input type="radio" name="safetyConcern" value="no" required><span>No</span></label>
+              <label class="radio-option"><input type="radio" name="safetyConcern" value="yes"><span>Yes — I need help addressing this</span></label>
+              <label class="radio-option"><input type="radio" name="safetyConcern" value="preferNot"><span>Prefer not to answer</span></label>
+            </fieldset>
+          </div>
+          <p class="small-note">If anyone is in immediate danger, seek emergency help now. This tool cannot provide crisis care.</p>
+        </section>
+
+        <div class="form-actions">
+          <button type="submit" class="button primary-button">Generate my assessment</button>
+          <button type="reset" class="button secondary-button">Clear answers</button>
+        </div>
+        <p id="formError" class="form-error" role="alert" aria-live="polite"></p>
+      </form>
+
+      <section id="resultsPanel" class="results-panel" hidden aria-live="polite">
+        <div class="result-topline"><div class="eyebrow">YOUR CURRENT PATTERN SUMMARY</div><button id="editAssessment" class="text-button" type="button">Edit answers</button></div>
+        <div id="resultContent"></div>
+        <div class="result-actions">
+          <button id="downloadReport" class="button primary-button" type="button">Download doctor report</button>
+          <button id="copyReport" class="button secondary-button" type="button">Copy report</button>
+          <button id="printReport" class="button secondary-button" type="button">Print report</button>
+        </div>
+      </section>
+    </section>
+
+    <section id="diaryView" class="view" hidden>
+      <div class="section-heading"><div><div class="eyebrow">02 / PATTERN TRACKING</div><h2>Daily tracker</h2><p>Use this to understand context and functional impact—not to judge yourself or maintain an abstinence streak.</p></div></div>
+      <div class="form-card">
+        <form id="diaryForm">
+          <div class="form-grid two-col">
+            <label class="field">Date<input type="date" name="date" id="diaryDate" required></label>
+            <label class="field">Strongest urge today (0–10)<input type="range" min="0" max="10" value="0" name="urge" id="urgeRange"><output id="urgeOutput">0 / 10</output></label>
+            <label class="field">Did the sexual behaviour occur?
+              <select name="acted"><option value="no">No</option><option value="yes">Yes</option><option value="preferNot">Prefer not to record</option></select>
+            </label>
+            <label class="field">Approximate time affected (minutes)<input type="number" name="minutesAffected" min="0" max="1440" value="0"></label>
+            <label class="field full-width">Main trigger or context<input type="text" name="trigger" maxlength="120" placeholder="e.g., alone with phone at bedtime"></label>
+            <label class="field full-width">What helped you respond differently? (optional)<textarea name="helpfulResponse" rows="2" maxlength="400" placeholder="e.g., left the room, called a friend, went to sleep"></textarea></label>
+          </div>
+          <div class="form-actions"><button class="button primary-button" type="submit">Add diary entry</button></div>
+          <p id="diaryMessage" class="small-note" role="status"></p>
+        </form>
+      </div>
+      <div class="diary-summary" id="diarySummary"></div>
+      <div class="form-card"><div class="card-heading"><div><h3>Recent entries</h3><p>Entries are kept only in this session unless local saving is enabled.</p></div><button id="clearDiary" class="text-button danger-text" type="button">Clear diary</button></div><div id="diaryEntries" class="diary-entries"><p class="empty-state">No diary entries yet.</p></div></div>
+    </section>
+
+    <section id="aboutView" class="view" hidden>
+      <div class="section-heading"><div><div class="eyebrow">03 / MODEL TRANSPARENCY</div><h2>What this model can—and cannot—tell you</h2></div></div>
+      <div class="form-card">
+        <h3>Five current-concern levels</h3>
+        <p>These are guidance bands created for this prototype. They are <strong>not five stages of a disease</strong>, and a person does not inevitably move from one level to another.</p>
+        <div class="level-list">
+          <div class="level-row"><span class="level-dot green"></span><div><strong>Level 1 · Low current concern</strong><p>Few indicators of impaired control or functional impact.</p></div></div>
+          <div class="level-row"><span class="level-dot green"></span><div><strong>Level 2 · Cue-linked pattern</strong><p>Behaviour is associated with context or routine, while control and functioning are broadly preserved.</p></div></div>
+          <div class="level-row"><span class="level-dot amber"></span><div><strong>Level 3 · Emerging control difficulty</strong><p>Some control or reduction difficulties are reported.</p></div></div>
+          <div class="level-row"><span class="level-dot amber"></span><div><strong>Level 4 · Meaningful functional impact</strong><p>Control difficulty is accompanied by meaningful impact or non-moral distress.</p></div></div>
+          <div class="level-row"><span class="level-dot red"></span><div><strong>Level 5 · High concern / prompt assessment</strong><p>Strong combination of impaired control and substantial functional consequences.</p></div></div>
+        </div>
+        <div class="notice notice-warning"><strong>Not a probability or diagnosis.</strong> The level is produced by transparent prototype rules. It has not been clinically validated, and no sensitivity, specificity or predictive accuracy is known.</div>
+      </div>
+      <div class="form-card">
+        <h3>Clinical foundation</h3>
+        <p>ICD-11 describes CSBD in terms of a persistent failure to control intense, repetitive sexual impulses or urges, resulting in repetitive sexual behaviour over an extended period (for example, six months or more), with marked distress or significant impairment. Examples include neglect of responsibilities, repeated unsuccessful efforts to reduce the behaviour, continuing despite adverse consequences, or continuing with little or no satisfaction. Distress entirely due to moral judgement or disapproval is not sufficient.</p>
+        <p>This app asks about those areas but cannot determine whether the full clinical requirements are met. A trained clinician must assess duration, context, impairment, differential diagnoses and exclusions.</p>
+        <p>The CSBD-19 is a separately developed and studied screening scale. This app does not reproduce its items or claim equivalence to it.</p>
+        <div class="source-links">
+          <a href="https://www.who.int/standards/classifications/classification-of-diseases" target="_blank" rel="noopener noreferrer">WHO classification of diseases ↗</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/32609629/" target="_blank" rel="noopener noreferrer">CSBD-19 development paper ↗</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/41669818/" target="_blank" rel="noopener noreferrer">2026 scoping review of CSBD-19 validation ↗</a>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3>Privacy and limitations</h3>
+        <ul class="plain-list">
+          <li>No account, server, analytics, advertising or third-party scripts are used.</li>
+          <li>By default, data exists only in the active browser session. Optional local saving uses browser local storage and is not encrypted by this app.</li>
+          <li>Do not save sensitive information on a shared device. Use Export to keep a copy, and Clear local data to erase locally saved entries.</li>
+          <li>Do not use this prototype for research recruitment, diagnosis, triage automation, employment, insurance or other consequential decisions.</li>
+          <li>Before public clinical use, the model requires expert review, usability testing, cultural adaptation, reliability testing and validation against clinician assessment.</li>
+        </ul>
+      </div>
+      <div class="form-card">
+        <h3>Local data controls</h3>
+        <div class="data-controls"><button id="exportData" class="button secondary-button" type="button">Export saved data (JSON)</button><button id="clearLocal" class="button danger-button" type="button">Clear local data</button></div>
+        <p id="dataMessage" class="small-note" role="status"></p>
+      </div>
+    </section>
+
+    <footer class="site-footer"><p>CSB-AGM prototype · Version 0.1.0 · Educational use only</p><p>Sexual health is health. Seek care without shame or delay when behaviour causes distress, loss of control or impairment.</p></footer>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "csb-agm-self-assessment",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A non-diagnostic, local-first self-reflection and clinician-preparation tool for compulsive sexual behaviour concerns.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
